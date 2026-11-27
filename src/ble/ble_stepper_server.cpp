@@ -8,9 +8,9 @@
 
 // ----- TMC2209 UART configuration -----
 #define UART_RX_PIN 5
-#define UART_TX_PIN 6
-#define ROT_UART_RX_PIN 7
-#define ROT_UART_TX_PIN 9
+#define UART_TX_PIN 7
+#define ROT_UART_RX_PIN 9
+#define ROT_UART_TX_PIN 10
 #define DRIVER_ADDRESS 0b00
 //#define ROT_DRIVER_ADDRESS 0b01
 #define R_SENSE 0.11f
@@ -18,7 +18,7 @@
 // ----- Pin configuration -----
 //#define ROT_STEP_PIN   9    // Rotational motor STEP
 //#define LIN_STEP_PIN   7    // Linear motor STEP
-#define DIR_PIN        21   // Shared direction pin
+//#define DIR_PIN        21   // Shared direction pin
 #define SLEEP_PIN      20   // Shared sleep/enable pin (active LOW: LOW = enabled, HIGH = sleep)
 #define OUT_LIMIT_PIN   0   // OUT limit switch (active LOW)
 #define IN_LIMIT_PIN    1   // IN limit switch (active LOW)
@@ -41,13 +41,13 @@
 #define HOMING_SG_THRESHOLD 330
 
 // ----- Rotational motor sensor limits -----
-#define ROTATIONAL_VACTUAL 1000
-#define ROTATIONAL_SENSOR_SKIP_DURATION_MS    300  // Ignore sensor for this duration
-#define ROTATIONAL_HOMING_ESCAPE_DURATION_MS  500
-#define ROTATIONAL_HOMING_SENSOR_SKIP_DURATION_MS  300
-#define ROTATIONAL_SENSOR_CLEAR_MAX_DURATION_MS  2000
-#define ROTATIONAL_SENSOR_HOME_DURATION_MS  1000
-#define ROTATIONAL_MAX_DURATION_MS    3000 // Max duration before error
+#define ROTATIONAL_VACTUAL 750
+#define ROTATIONAL_SENSOR_SKIP_DURATION_MS    300/0.75  // Ignore sensor for this duration
+#define ROTATIONAL_HOMING_ESCAPE_DURATION_MS  500/0.75
+#define ROTATIONAL_HOMING_SENSOR_SKIP_DURATION_MS  300/0.75
+#define ROTATIONAL_SENSOR_CLEAR_MAX_DURATION_MS  2000/0.75
+#define ROTATIONAL_SENSOR_HOME_DURATION_MS  1000/0.75
+#define ROTATIONAL_MAX_DURATION_MS    3000/0.75 // Max duration before error
 #define MAX_FLAGS_TO_FIND_HOME  12          // Max flags to find home position
 
 // ----- Position-specific centering steps (indexed 0-11) -----
@@ -109,7 +109,7 @@ struct RotationalMotorTaskParams {
 static void setupMotorGpio() {
     //pinMode(ROT_STEP_PIN,  OUTPUT);
     //pinMode(LIN_STEP_PIN,  OUTPUT);
-    pinMode(DIR_PIN,       OUTPUT);
+    //pinMode(DIR_PIN,       OUTPUT);
     pinMode(SLEEP_PIN,    OUTPUT);
     pinMode(OUT_LIMIT_PIN, INPUT_PULLUP);   // OUT limit switch (active LOW)
     pinMode(IN_LIMIT_PIN, INPUT_PULLUP);    // IN limit switch (active LOW)
@@ -118,7 +118,7 @@ static void setupMotorGpio() {
 
     //digitalWrite(ROT_STEP_PIN, LOW);
     //digitalWrite(LIN_STEP_PIN, LOW);
-    digitalWrite(DIR_PIN,      LOW);
+    //digitalWrite(DIR_PIN,      LOW);
     digitalWrite(SLEEP_PIN,    HIGH);   // active LOW → HIGH = sleep/disabled
     digitalWrite(FAN_PIN,     LOW);    // active HIGH → LOW = disabled
 
